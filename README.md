@@ -3,7 +3,7 @@
 A private evening journal for noticing how your mind works across the month. You name
 three "magics", the distinct ways your mind is at its best (seeing structure, reading
 people, finding a route through something unclear, or whatever yours are). Each
-evening you talk or type through your day. Claude turns that into a timeline of what
+evening you talk or type through your day, and that becomes a timeline of what
 you did, a 0–10 reading of how available each magic felt, and the moments one of
 them was clearly at work. You check it, fix it and save it. Over weeks, Tracks lines
 those readings up against your menstrual cycle, so you can see whether your
@@ -17,7 +17,7 @@ client. Nothing is shared or synced anywhere.
 ## Features
 
 - **The Fire.** The evening talk-through. Type it, or dictate it with an optional
-  Deepgram key. Claude proposes the day's blocks of time, a reading per magic and
+  Deepgram key. The app proposes the day's blocks of time, a reading per magic and
   any skill sightings, each with the words they came from. Nothing is saved until
   you've reviewed it.
 - **Trail.** Every day you've recorded, newest first, with its readings and time.
@@ -26,7 +26,7 @@ client. Nothing is shared or synced anywhere.
   orientation. Switch between how strong it felt and how much time you spent using it.
 - **Field Guide.** The skills under each magic. A new one starts as *proposed* and
   you confirm it once it keeps turning up, or fold it into one it duplicates.
-- **Domains.** After a week of saved days, Claude suggests grouping your activity labels
+- **Domains.** After a week of saved days, it suggests grouping your activity labels
   ("Report writing", "Walk", "Client calls") into life domains, which you edit and apply.
 - **Cycle starts** added by hand, or imported from a CSV that an iPhone Shortcut can
   export from Apple Health (with automatic pick-up from a folder if you want it).
@@ -40,7 +40,7 @@ client. Nothing is shared or synced anywhere.
 
 ## How it works
 
-- **Claude reads, you decide.** `server/analysis.ts` builds the prompt from your
+- **The model reads, you decide.** `server/analysis.ts` builds the prompt from your
   magics, the skills found so far and your domains, and asks for strict JSON. It is
   told not to interpret your cycle or hormones, and it never sees which phase you're
   in, so a reading can't be nudged by what it expects. A reading is `null` when you
@@ -76,7 +76,7 @@ The journal lives in `./data/tracks.db` unless `TRACKS_HOME` says otherwise. The
 refuses to touch a database that already has magics; to start fresh, delete `./data`
 and open the app, which walks you through naming your three magics.
 
-## Claude
+## AI features
 
 Reading a day and suggesting domains use the
 [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview), which needs
@@ -84,7 +84,7 @@ Reading a day and suggesting domains use the
 sign in. The app deliberately strips `ANTHROPIC_API_KEY` from the Claude subprocess
 so it always uses that subscription and never bills per token. Settings shows the
 result of the last call. Everything else (the charts, the trail, the field guide,
-cycle import) works without Claude.
+cycle import) works without it.
 
 Dictation is separate and optional: set `DEEPGRAM_API_KEY` in `.env`. The browser
 gets a short-lived token and streams audio to Deepgram directly.
